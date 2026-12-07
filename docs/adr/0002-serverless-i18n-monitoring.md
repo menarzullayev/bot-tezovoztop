@@ -1,6 +1,9 @@
 # 0002: Texts and monitoring on Telegram Serverless
 
-Date: 2026-12-08. Status: accepted (decision 0008.15).
+Date: 2026-12-08. Status: accepted (decisions 0008.15, 0008.15a).
+
+**The heartbeat is off** (0008.15a, Actions minutes on a private repository): `HEARTBEAT_ENABLED` stays unset and
+Sentry is the only monitoring, an exception to 0008.11c. The workflow is kept for a later change of that decision.
 
 The platform has no npm packages, timers, long-running process or environment variables.
 

@@ -7,14 +7,20 @@ and true. For the full SDK reference (db, Bot API, fetch), see
 
 ## What this project is
 
-A **Telegram Mini App bot** running on Telegram's serverless platform. You write
-JavaScript modules (database schema, shared library code, update handlers); the
-platform runs them in a V8 isolate. The `tgcloud` CLI syncs this local project
+A **Telegram bot** running on Telegram's serverless platform. You write
+TypeScript in `src/` (database schema, layers, update handlers), `pnpm build` turns it
+into JavaScript modules, and the platform runs them in a V8 isolate. The `tgcloud` CLI syncs this local project
 with the bot's cloud environment — think `wrangler`/`vercel` + `drizzle-kit`.
 
 There is no server to run locally and no `node_modules` to import from at runtime:
 the only things available inside a module are the platform SDK and other modules
 in this project.
+
+## Rules
+
+- `main` changes only through a pull request with green CI (`git config core.hooksPath .githooks`).
+- `pnpm check` must pass before a push. Conventional Commits.
+- Never commit secrets or build output.
 
 ## Layout
 
@@ -73,25 +79,24 @@ Full API in [docs/tgcloud-sdk.md](docs/tgcloud-sdk.md). The non-obvious parts:
 
 ## Deploy & migrate workflow
 
-**Run `pnpm build` before any `tgcloud` command.** Deploying never touches the database. Schema sync is a separate, explicit step.
-
-The CLI is a local dev-dependency, so run it with `npx tgcloud <command>` (or use
-the `npm run` scripts in package.json — e.g. `npm run deploy`):
+Deploying never touches the database. Schema sync is a separate, explicit step.
+Use the package scripts, which build first:
 
 ```
-npx tgcloud status     # what changed locally vs the cloud
-npx tgcloud push       # deploy modules to the cloud
-npx tgcloud migrate    # apply schema.js changes to the database (interactive)
-npx tgcloud run <module> [args]   # execute a handler server-side
-npx tgcloud pull       # bring the local project in line with the cloud
-npx tgcloud login      # link this project to a bot
-npx tgcloud webhook    # show the bot's webhook and whether it matches your handlers
+pnpm run status                 # what changed locally vs the cloud
+pnpm run deploy                 # build, then push (never a bare `tgcloud push`)
+pnpm run run <handler> [args]   # execute a handler server-side
+pnpm exec tgcloud migrate       # apply schema changes to the database (interactive)
+pnpm exec tgcloud login         # link this project to a bot
+pnpm exec tgcloud webhook       # show the bot's webhook and whether it matches your handlers
 ```
+
+`tgcloud pull` writes into the build output, which the next build erases: port changes into `src/`.
 
 After you change `schema.js`, `push` reports what the DB *would* change but applies
-nothing — run `npx tgcloud migrate` to actually apply it.
+nothing — run `pnpm exec tgcloud migrate` to actually apply it.
 
 The platform manages the bot's webhook for you, derived from your deployed
-`handlers/*`, and refreshes it on `push`. If it ever drifts — e.g. someone called
-`setWebhook` with the raw bot token — `npx tgcloud webhook` shows the mismatch and
-`npx tgcloud webhook sync` repairs it.
+`handlers/*`, and refreshes it on a push. If it ever drifts — e.g. someone called
+`setWebhook` with the raw bot token — `pnpm exec tgcloud webhook` shows the mismatch and
+`pnpm exec tgcloud webhook sync` repairs it.
