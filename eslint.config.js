@@ -28,6 +28,16 @@ export default defineConfig(
       "@typescript-eslint/require-await": "off",
     },
   },
+  {
+    // L3 layer rule: business code never reaches the platform, the tables or an adapter.
+    files: ["lib/modules/*/domain/**/*.js", "lib/modules/*/application/**/*.js"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: ["sdk", "sdk/*", "schema", "**/infrastructure/**", "**/presentation/**"] },
+      ],
+    },
+  },
   { files: ["eslint.config.js"], extends: [tseslint.configs.disableTypeChecked] },
   prettier,
 );

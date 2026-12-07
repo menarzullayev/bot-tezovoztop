@@ -1,9 +1,16 @@
 // `callback_query` — inline tugma bosilganda. Zondni ishga tushiradi va
 // natijani o'sha xabarning o'ziga yozadi.
 import { api } from "sdk";
-import { measure } from "lib/probe";
-import { menu, renderResult } from "lib/ui";
-import { apiProbe, cpuProbe, dbProbe, errorProbe, fetchProbe, summary } from "lib/probes";
+import { menu, renderResult } from "lib/presentation/bot/ui";
+import {
+  apiProbe,
+  cpuProbe,
+  dbProbe,
+  errorProbe,
+  fetchProbe,
+  measure,
+  summary,
+} from "lib/infrastructure/container";
 
 /** @type {Record<string, ((tgId: number) => Promise<unknown>) | undefined>} */
 const RUNNERS = {

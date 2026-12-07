@@ -1,7 +1,18 @@
-import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from "lib/limits";
-import { measure } from "lib/probe";
-import { apiProbe, cpuProbe, dbProbe, errorProbe, fetchProbe, summary } from "lib/probes";
-import { esc, menu, renderResult } from "lib/ui";
+import {
+  apiProbe,
+  bulkInsert,
+  cpuProbe,
+  cpuWall,
+  dbProbe,
+  errorProbe,
+  fetchProbe,
+  fetchSize,
+  inspect,
+  measure,
+  summary,
+  waitProbe,
+} from "lib/infrastructure/container";
+import { esc, menu, renderResult } from "lib/presentation/bot/ui";
 import { beforeEach, describe, expect, it } from "vitest";
 import { api, fetch, reset, state } from "./fakes/sdk.js";
 

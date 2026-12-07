@@ -1,7 +1,7 @@
 // `message` — har kiruvchi xabar. Fayl nomi Telegram update turi bilan bir xil.
-import { api, db } from "sdk";
-import { visitors } from "schema";
-import { menu, WELCOME, esc } from "lib/ui";
+import { api } from "sdk";
+import { remember } from "lib/infrastructure/container";
+import { menu, WELCOME, esc } from "lib/presentation/bot/ui";
 
 /**
  * @param {TgMessage} message
@@ -13,10 +13,7 @@ export default async function (message, ctx) {
 
   // Har ko'rishda yozib qo'yamiz: `onConflictDoUpdate` ni haqiqiy oqimda
   // sinaydi va "necha marta kelgan" ni beradi.
-  await db
-    .insert(visitors)
-    .values({ tgId: from.id ?? 0, name: from.first_name ?? "noma'lum", runs: 0 })
-    .onConflictDoNothing({ target: visitors.tgId });
+  await remember(from);
 
   if (text.startsWith("/start") || text.startsWith("/menu")) {
     await api.sendMessage({

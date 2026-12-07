@@ -3,7 +3,7 @@
 // ishga tushmaydi.
 //
 //   npx tgcloud run pre_checkout_query "{ probe: 'cpu' }"
-import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from "lib/limits";
+import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from "lib/infrastructure/container";
 
 /** @type {Record<string, ((arg?: any) => Promise<unknown>) | undefined>} */
 const RUNNERS = { cpu: cpuWall, fetch: fetchSize, bulk: bulkInsert, wait: waitProbe, inspect };
