@@ -27,7 +27,8 @@ async function onCallback(query: TgCallbackQuery) {
   const locale = languageOf(query.from?.language_code);
   const data = query.data ?? "";
   const key = data.startsWith("p:") ? data.slice(2) : "";
-  const runner = RUNNERS[key];
+  // key tashqaridan keladi: `constructor` kabi meros nomlar zond emas.
+  const runner = Object.hasOwn(RUNNERS, key) ? RUNNERS[key] : undefined;
 
   if (!runner) {
     await api.answerCallbackQuery({

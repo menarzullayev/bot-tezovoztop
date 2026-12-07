@@ -18,7 +18,8 @@ const RUNNERS: Record<string, Runner | undefined> = {
 
 async function onPreCheckout(args: { probe?: string; arg?: unknown } | undefined) {
   const name = (args && args.probe) || "cpu";
-  const runner = RUNNERS[name];
+  // name tashqaridan keladi: `constructor` kabi meros nomlar zond emas.
+  const runner = Object.hasOwn(RUNNERS, name) ? RUNNERS[name] : undefined;
   if (!runner) return { error: `noma'lum zond: ${name}`, mavjud: Object.keys(RUNNERS) };
 
   const started = Date.now();
