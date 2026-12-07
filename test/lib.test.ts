@@ -12,6 +12,7 @@ import {
   summary,
   waitProbe,
 } from "lib/infrastructure/container";
+import { translator } from "lib/i18n/translate";
 import { esc, menu, renderResult } from "lib/presentation/bot/ui";
 import { beforeEach, describe, expect, it } from "vitest";
 import { api, fetch, reset, state } from "./fakes/sdk.js";
@@ -20,7 +21,7 @@ beforeEach(reset);
 
 describe("ui", () => {
   it("builds a 3x2 menu with p:<key> callback data", () => {
-    const rows = menu().inline_keyboard;
+    const rows = menu(translator()).inline_keyboard;
     expect(rows.map((row) => row.map((button) => button.callback_data))).toEqual([
       ["p:db", "p:api"],
       ["p:fetch", "p:error"],

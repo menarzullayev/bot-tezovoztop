@@ -15,6 +15,6 @@ export default defineConfig({
   },
   test: {
     include: ["test/**/*.test.ts"],
-    coverage: { include: ["schema.js", "lib/**/*.js", "handlers/**/*.js"] },
+    coverage: { include: ["schema.js", "lib/**/*.js", "handlers/**/*.js", "scripts/**/*.js"] },
   },
 });

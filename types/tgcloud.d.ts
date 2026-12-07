@@ -4,6 +4,7 @@
 interface TgUser {
   id?: number;
   first_name?: string;
+  language_code?: string;
 }
 
 interface TgMessage {

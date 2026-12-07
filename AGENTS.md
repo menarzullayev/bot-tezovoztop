@@ -23,6 +23,7 @@ in this project.
 | `schema.js`     | Database schema — tables as **named exports**. One file, at root. |
 | `lib/`          | Shared modules. Subdirectories allowed (`lib/internal/util.js`).  |
 | `handlers/`     | Update handlers, **one level only**. Names match Telegram Bot API update types (`message`, `callback_query`, …). |
+| `i18n/`, `scripts/` | `.ftl` texts and their compiler (`pnpm i18n`). Not deployed.   |
 | `test/`, `types/` | Vitest tests and platform type declarations. Not deployed.      |
 | `docs/`         | Reference docs (this project's, for you). Not deployed.           |
 | `.tgcloud/`     | CLI state (credentials, snapshot, cached layout). **Never edit or read from here** — it's gitignored machine state. |
