@@ -8,6 +8,7 @@
     "node": ">=26 <27"
   },
   "scripts": {
+    "prepare": "node scripts/generate.ts",
     "build": "node scripts/build.js",
     "deploy": "pnpm build && tgcloud push",
     "status": "pnpm build && tgcloud status",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@fluent/syntax": "0.19.0",
     "@tgcloud/cli": "0.1.2",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",

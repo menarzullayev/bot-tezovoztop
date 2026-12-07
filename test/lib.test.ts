@@ -20,7 +20,7 @@ beforeEach(reset);
 
 describe("ui", () => {
   it("builds a 3x2 menu with p:<key> callback data", () => {
-    const rows = menu().inline_keyboard;
+    const rows = menu("uz").inline_keyboard;
     expect(rows.map((row) => row.map((button) => button.callback_data))).toEqual([
       ["p:db", "p:api"],
       ["p:fetch", "p:error"],

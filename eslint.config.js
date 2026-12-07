@@ -5,7 +5,15 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   // schema.js, lib/ and handlers/ are build output.
-  globalIgnores(["coverage/**", ".tgcloud/**", "schema.js", "lib/**", "handlers/**", "dist/**"]),
+  globalIgnores([
+    "coverage/**",
+    ".tgcloud/**",
+    "schema.js",
+    "lib/**",
+    "handlers/**",
+    "dist/**",
+    "**/*_generated.ts",
+  ]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,

@@ -6,6 +6,8 @@ coverage/
 /lib/
 /handlers/
 /dist/
+# generated modules; config_generated.ts may hold the Sentry DSN
+*_generated.ts
 
 # added by workspace migration
 .env

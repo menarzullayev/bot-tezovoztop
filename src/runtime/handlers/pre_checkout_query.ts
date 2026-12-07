@@ -4,6 +4,7 @@
 //
 //   npx tgcloud run pre_checkout_query "{ probe: 'cpu' }"
 import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from "lib/infrastructure/container";
+import { guard } from "lib/presentation/bot/guard";
 
 type Runner = (arg?: unknown) => Promise<unknown>;
 
@@ -15,7 +16,7 @@ const RUNNERS: Record<string, Runner | undefined> = {
   inspect,
 };
 
-export default async function (args: { probe?: string; arg?: unknown } | undefined) {
+async function onPreCheckout(args: { probe?: string; arg?: unknown } | undefined) {
   const name = (args && args.probe) || "cpu";
   const runner = RUNNERS[name];
   if (!runner) return { error: `noma'lum zond: ${name}`, mavjud: Object.keys(RUNNERS) };
@@ -25,3 +26,5 @@ export default async function (args: { probe?: string; arg?: unknown } | undefin
   console.log(`${name}: ${Date.now() - started} ms jami`);
   return result;
 }
+
+export default guard("pre_checkout_query", onPreCheckout);
