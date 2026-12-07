@@ -72,7 +72,7 @@ declare module "sdk" {
   }
 
   export const db: {
-    insert(table: Table): { values(values: Row | Row[]): Insert };
+    insert(table: Table): { values(values: object): Insert };
     select(projection?: Record<string, Column | Sql | undefined>): {
       from(table: Table): Select;
     };

@@ -1,12 +1,18 @@
 // `callback_query` — inline tugma bosilganda. Zondni ishga tushiradi va
 // natijani o'sha xabarning o'ziga yozadi.
 import { api } from "sdk";
-import { measure } from "lib/probe";
-import { menu, renderResult } from "lib/ui";
-import { apiProbe, cpuProbe, dbProbe, errorProbe, fetchProbe, summary } from "lib/probes";
+import { menu, renderResult } from "lib/presentation/bot/ui";
+import {
+  apiProbe,
+  cpuProbe,
+  dbProbe,
+  errorProbe,
+  fetchProbe,
+  measure,
+  summary,
+} from "lib/infrastructure/container";
 
-/** @type {Record<string, ((tgId: number) => Promise<unknown>) | undefined>} */
-const RUNNERS = {
+const RUNNERS: Record<string, ((tgId: number) => Promise<unknown>) | undefined> = {
   db: (tgId) => dbProbe(tgId),
   api: () => apiProbe(),
   fetch: () => fetchProbe(),
@@ -15,8 +21,7 @@ const RUNNERS = {
   summary: () => summary(),
 };
 
-/** @param {TgCallbackQuery} query */
-export default async function (query) {
+export default async function (query: TgCallbackQuery) {
   const data = query.data ?? "";
   const key = data.startsWith("p:") ? data.slice(2) : "";
   const runner = RUNNERS[key];

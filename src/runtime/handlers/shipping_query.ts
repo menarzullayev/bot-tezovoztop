@@ -5,14 +5,19 @@
 // faqat haqiqiy to'lov oqimida keladi, bu botda esa to'lov umuman yo'q —
 // ya'ni bu handler o'z-o'zidan hech qachon ishga tushmaydi va faqat
 // `npx tgcloud run shipping_query` bilan chaqiriladi.
-import { measure } from "lib/probe";
-import { apiProbe, cpuProbe, dbProbe, errorProbe, fetchProbe, summary } from "lib/probes";
+import {
+  apiProbe,
+  cpuProbe,
+  dbProbe,
+  errorProbe,
+  fetchProbe,
+  measure,
+  summary,
+} from "lib/infrastructure/container";
 
-/** @param {{ tgId?: number } | undefined} args */
-export default async function (args) {
+export default async function (args: { tgId?: number } | undefined) {
   const tgId = (args && args.tgId) || 900001;
-  /** @type {[string, () => Promise<unknown>][]} */
-  const order = [
+  const order: [string, () => Promise<unknown>][] = [
     ["db", () => dbProbe(tgId)],
     ["api", () => apiProbe()],
     ["fetch", () => fetchProbe()],
