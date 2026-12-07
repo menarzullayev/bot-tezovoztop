@@ -1,5 +1,6 @@
 .tgcloud/
 node_modules/
+coverage/
 
 # added by workspace migration
 .env
