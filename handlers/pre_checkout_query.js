@@ -3,12 +3,14 @@
 // ishga tushmaydi.
 //
 //   npx tgcloud run pre_checkout_query "{ probe: 'cpu' }"
-import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from 'lib/limits';
+import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from "lib/limits";
 
+/** @type {Record<string, ((arg?: any) => Promise<unknown>) | undefined>} */
 const RUNNERS = { cpu: cpuWall, fetch: fetchSize, bulk: bulkInsert, wait: waitProbe, inspect };
 
+/** @param {{ probe?: string, arg?: unknown } | undefined} args */
 export default async function (args) {
-  const name = (args && args.probe) || 'cpu';
+  const name = (args && args.probe) || "cpu";
   const runner = RUNNERS[name];
   if (!runner) return { error: `noma'lum zond: ${name}`, mavjud: Object.keys(RUNNERS) };
 
