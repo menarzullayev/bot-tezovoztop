@@ -4,8 +4,7 @@ import { desc, sql } from "sdk/db";
 import { probes } from "schema";
 import { BULK_USER } from "lib/modules/probes/domain/measurement";
 
-/** @type {ProbeStore} */
-export const probeStore = {
+export const probeStore: ProbeStore = {
   save: (rows) => db.insert(probes).values(rows),
   count: () => db.$count(probes),
   totals: () =>

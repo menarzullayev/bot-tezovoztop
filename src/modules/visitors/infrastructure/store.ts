@@ -3,11 +3,9 @@ import { db } from "sdk";
 import { eq, sql } from "sdk/db";
 import { visitors } from "schema";
 
-/** @param {Visitor} visitor */
-const insert = (visitor) => db.insert(visitors).values(visitor);
+const insert = (visitor: Visitor) => db.insert(visitors).values(visitor);
 
-/** @type {VisitorStore} */
-export const visitorStore = {
+export const visitorStore: VisitorStore = {
   addIfNew: (visitor) => insert(visitor).onConflictDoNothing({ target: visitors.tgId }),
   addRun: (visitor) =>
     insert(visitor).onConflictDoUpdate({

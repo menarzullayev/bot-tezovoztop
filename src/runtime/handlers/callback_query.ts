@@ -12,8 +12,7 @@ import {
   summary,
 } from "lib/infrastructure/container";
 
-/** @type {Record<string, ((tgId: number) => Promise<unknown>) | undefined>} */
-const RUNNERS = {
+const RUNNERS: Record<string, ((tgId: number) => Promise<unknown>) | undefined> = {
   db: (tgId) => dbProbe(tgId),
   api: () => apiProbe(),
   fetch: () => fetchProbe(),
@@ -22,8 +21,7 @@ const RUNNERS = {
   summary: () => summary(),
 };
 
-/** @param {TgCallbackQuery} query */
-export default async function (query) {
+export default async function (query: TgCallbackQuery) {
   const data = query.data ?? "";
   const key = data.startsWith("p:") ? data.slice(2) : "";
   const runner = RUNNERS[key];

@@ -5,11 +5,17 @@
 //   npx tgcloud run pre_checkout_query "{ probe: 'cpu' }"
 import { bulkInsert, cpuWall, fetchSize, inspect, waitProbe } from "lib/infrastructure/container";
 
-/** @type {Record<string, ((arg?: any) => Promise<unknown>) | undefined>} */
-const RUNNERS = { cpu: cpuWall, fetch: fetchSize, bulk: bulkInsert, wait: waitProbe, inspect };
+type Runner = (arg?: unknown) => Promise<unknown>;
 
-/** @param {{ probe?: string, arg?: unknown } | undefined} args */
-export default async function (args) {
+const RUNNERS: Record<string, Runner | undefined> = {
+  cpu: cpuWall as Runner,
+  fetch: fetchSize as Runner,
+  bulk: bulkInsert as Runner,
+  wait: waitProbe as Runner,
+  inspect,
+};
+
+export default async function (args: { probe?: string; arg?: unknown } | undefined) {
   const name = (args && args.probe) || "cpu";
   const runner = RUNNERS[name];
   if (!runner) return { error: `noma'lum zond: ${name}`, mavjud: Object.keys(RUNNERS) };

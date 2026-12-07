@@ -3,11 +3,7 @@ import { api } from "sdk";
 import { remember } from "lib/infrastructure/container";
 import { menu, WELCOME, esc } from "lib/presentation/bot/ui";
 
-/**
- * @param {TgMessage} message
- * @param {{ update: { update_id: number } }} ctx
- */
-export default async function (message, ctx) {
+export default async function (message: TgMessage, ctx: { update: { update_id: number } }) {
   const text = message.text ?? "";
   const from = message.from ?? {};
 

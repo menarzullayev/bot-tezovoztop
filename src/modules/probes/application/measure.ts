@@ -4,21 +4,16 @@ import { errorText } from "lib/modules/probes/domain/measurement";
 /**
  * Berilgan funksiyani ishga tushiradi, vaqtini o'lchaydi va `probes` ga yozadi.
  * Xato YUTILADI: zondning maqsadi platformani sinash, handler'ni yiqitish emas.
- *
- * @param {ProbeStore} store
  */
-export function createMeasure(store) {
-  /**
-   * @param {string} kind
-   * @param {number} tgId
-   * @param {() => Promise<unknown>} fn
-   * @returns {Promise<ProbeResult>}
-   */
-  return async function measure(kind, tgId, fn) {
+export function createMeasure(store: ProbeStore) {
+  return async function measure(
+    kind: string,
+    tgId: number,
+    fn: () => Promise<unknown>,
+  ): Promise<ProbeResult> {
     const started = Date.now();
     let ok = true;
-    /** @type {unknown} */
-    let detail;
+    let detail: unknown;
     try {
       detail = await fn();
     } catch (error) {

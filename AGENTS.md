@@ -18,19 +18,17 @@ in this project.
 
 ## Layout
 
-| Path            | What it is                                                        |
-|-----------------|-------------------------------------------------------------------|
-| `schema.js`     | Database schema — tables as **named exports**. One file, at root. |
-| `lib/`          | Shared modules. Subdirectories allowed (`lib/internal/util.js`).  |
-| `handlers/`     | Update handlers, **one level only**. Names match Telegram Bot API update types (`message`, `callback_query`, …). |
-| `test/`, `types/` | Vitest tests and platform type declarations. Not deployed.      |
-| `docs/`         | Reference docs (this project's, for you). Not deployed.           |
-| `.tgcloud/`     | CLI state (credentials, snapshot, cached layout). **Never edit or read from here** — it's gitignored machine state. |
+| Path | What it is |
+|---|---|
+| `src/schema.ts` | Database schema, tables as **named exports**. |
+| `src/runtime/handlers/` | Update handlers, **one level only**, named after Bot API update types. |
+| `src/` (rest) | L3 layers, see [docs/adr/0001-tgcloud-layout.md](docs/adr/0001-tgcloud-layout.md). |
+| `test/`, `types/` | Vitest tests and platform type declarations. |
+| `schema.js`, `lib/`, `handlers/` | **Build output** of `pnpm build`: what gets deployed. Never edit or commit. |
+| `.tgcloud/` | CLI state. **Never edit or read from here.** |
 
-Layers inside `lib/` follow [docs/adr/0001-tgcloud-layout.md](docs/adr/0001-tgcloud-layout.md).
-
-Only `.js` files in `schema.js`, `lib/`, and `handlers/` are deployed. Everything
-else (Markdown, config, `.tgcloud/`) is local-only.
+Deploy with `pnpm run deploy` (build, then push). **Never run a bare `tgcloud push`**: on an unbuilt
+checkout it deletes the bot's modules.
 
 ## Module system — the rules that bite
 
@@ -74,7 +72,7 @@ Full API in [docs/tgcloud-sdk.md](docs/tgcloud-sdk.md). The non-obvious parts:
 
 ## Deploy & migrate workflow
 
-**Deploying never touches the database.** Schema sync is a separate, explicit step.
+**Run `pnpm build` before any `tgcloud` command.** Deploying never touches the database. Schema sync is a separate, explicit step.
 
 The CLI is a local dev-dependency, so run it with `npx tgcloud <command>` (or use
 the `npm run` scripts in package.json — e.g. `npm run deploy`):

@@ -23,13 +23,11 @@ export function menu() {
 //: HTML rejimida yuborilgani uchun manba matni ekranlanadi. Zond natijasi
 //: tashqaridan keladi (Cloudflare javobi, Telegram xato matni), ya'ni
 //: ishonchsiz.
-/** @param {unknown} value */
-export function esc(value) {
+export function esc(value: unknown) {
   return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-/** @param {ProbeResult} result */
-export function renderResult(result) {
+export function renderResult(result: ProbeResult) {
   const mark = result.ok ? "✅" : "❌";
   const lines = [`${mark} <b>${esc(result.kind)}</b> — <code>${result.ms} ms</code>`, ""];
   for (const [key, value] of Object.entries(result.detail ?? {})) {

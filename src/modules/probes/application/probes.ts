@@ -7,12 +7,19 @@ import { parseTrace, spin } from "lib/modules/probes/domain/measurement";
 //: balki "kod QAYERDA ishlayapti" degan savolga ham javob beradi.
 const TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace";
 
-/** @param {{ store: ProbeStore, visitors: VisitorStore, telegram: TelegramPort, http: HttpGet }} ports */
-export function createProbes({ store, visitors, telegram, http }) {
-  /** Baza: yozish, o'qish va sanash — uchalasi bitta aylanishda.
-   * @param {number} tgId
-   */
-  async function dbProbe(tgId) {
+export function createProbes({
+  store,
+  visitors,
+  telegram,
+  http,
+}: {
+  store: ProbeStore;
+  visitors: VisitorStore;
+  telegram: TelegramPort;
+  http: HttpGet;
+}) {
+  /** Baza: yozish, o'qish va sanash — uchalasi bitta aylanishda. */
+  async function dbProbe(tgId: number) {
     const marker = `probe-${Date.now()}`;
     await visitors.addRun({ tgId, name: marker, runs: 1 });
     const row = await visitors.find(tgId);
@@ -41,7 +48,7 @@ export function createProbes({ store, visitors, telegram, http }) {
       await telegram.sendMessage({ chat_id: 1, text: "bu yetib bormaydi" });
       return { threw: false };
     } catch (error) {
-      const e = /** @type {{ code?: number, description?: string }} */ (error);
+      const e = error as { code?: number; description?: string };
       return { threw: true, code: e.code ?? null, description: e.description ?? String(error) };
     }
   }

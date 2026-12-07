@@ -1,11 +1,15 @@
 {
   "compilerOptions": {
-    "target": "es2025",
-    "lib": ["es2025", "dom"],
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "types": ["node"],
-    "paths": { "schema": ["./schema.js"], "lib/*": ["./lib/*"] },
+    "paths": {
+      "schema": ["./src/schema.ts"],
+      "lib/*": ["./src/*"],
+      "handlers/*": ["./src/runtime/handlers/*"]
+    },
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
@@ -18,5 +22,5 @@
     "isolatedModules": true,
     "skipLibCheck": true
   },
-  "include": ["schema.js", "lib", "handlers", "types", "test", "vitest.config.ts"]
+  "include": ["src", "scripts", "types", "test", "vitest.config.ts"]
 }

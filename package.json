@@ -8,14 +8,15 @@
     "node": ">=26 <27"
   },
   "scripts": {
-    "deploy": "tgcloud push",
-    "status": "tgcloud status",
-    "run": "tgcloud run",
+    "build": "node scripts/build.js",
+    "deploy": "pnpm build && tgcloud push",
+    "status": "pnpm build && tgcloud status",
+    "run": "pnpm build && tgcloud run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "pnpm build && vitest run",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {

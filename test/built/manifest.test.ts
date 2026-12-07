@@ -24,3 +24,18 @@ it("imports only the platform SDK and other deployed modules, by bare name", () 
   );
   expect(broken).toEqual([]);
 });
+
+it("exports what the platform looks for", async () => {
+  const handlers = files("handlers").map((path) => path.slice("handlers/".length, -3));
+  expect(handlers.sort()).toEqual([
+    "callback_query",
+    "message",
+    "pre_checkout_query",
+    "shipping_query",
+  ]);
+  for (const name of handlers) {
+    const module = (await import(`../../handlers/${name}.js`)) as { default: unknown };
+    expect(typeof module.default).toBe("function");
+  }
+  expect(Object.keys((await import("schema")) as object).sort()).toEqual(["probes", "visitors"]);
+});

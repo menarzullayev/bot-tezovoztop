@@ -3,8 +3,15 @@
 // yiqilish NUQTASINI topish.
 import { BULK_USER, errorMessage, spin } from "lib/modules/probes/domain/measurement";
 
-/** @param {{ store: ProbeStore, visitors: VisitorStore, http: HttpGet }} ports */
-export function createLimits({ store, visitors, http }) {
+export function createLimits({
+  store,
+  visitors,
+  http,
+}: {
+  store: ProbeStore;
+  visitors: VisitorStore;
+  http: HttpGet;
+}) {
   /** Protsessor: iteratsiya sonini oshirib borib chegarani qidiradi. */
   async function cpuWall(steps = [5e6, 5e7, 2e8, 5e8]) {
     const out = [];

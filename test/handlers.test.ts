@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import onCallback from "../handlers/callback_query.js";
-import onMessage from "../handlers/message.js";
-import onPreCheckout from "../handlers/pre_checkout_query.js";
-import onShipping from "../handlers/shipping_query.js";
+import onCallback from "handlers/callback_query";
+import onMessage from "handlers/message";
+import onPreCheckout from "handlers/pre_checkout_query";
+import onShipping from "handlers/shipping_query";
 import { api, reset, state } from "./fakes/sdk.js";
 
 beforeEach(() => {

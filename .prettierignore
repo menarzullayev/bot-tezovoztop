@@ -2,3 +2,8 @@ pnpm-lock.yaml
 coverage
 *.md
 .tgcloud
+# build output
+/schema.js
+/lib
+/handlers
+/dist

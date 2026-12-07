@@ -15,11 +15,9 @@ import {
   summary,
 } from "lib/infrastructure/container";
 
-/** @param {{ tgId?: number } | undefined} args */
-export default async function (args) {
+export default async function (args: { tgId?: number } | undefined) {
   const tgId = (args && args.tgId) || 900001;
-  /** @type {[string, () => Promise<unknown>][]} */
-  const order = [
+  const order: [string, () => Promise<unknown>][] = [
     ["db", () => dbProbe(tgId)],
     ["api", () => apiProbe()],
     ["fetch", () => fetchProbe()],

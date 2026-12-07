@@ -1,6 +1,11 @@
 .tgcloud/
 node_modules/
 coverage/
+# build output (`pnpm build`), what tgcloud uploads
+/schema.js
+/lib/
+/handlers/
+/dist/
 
 # added by workspace migration
 .env
