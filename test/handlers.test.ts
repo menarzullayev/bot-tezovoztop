@@ -67,7 +67,17 @@ describe("callback_query", () => {
     },
   );
 
-  it.each(["p:nope", "x", undefined])("rejects unknown data %s", async (data) => {
+  it.each([
+    "p:nope",
+    "x",
+    undefined,
+    "",
+    "p:",
+    "p:constructor",
+    "p:toString",
+    "p:hasOwnProperty",
+    "p:__proto__",
+  ])("rejects unknown data %s", async (data) => {
     await onCallback(query(data));
     expect(api.answerCallbackQuery).toHaveBeenCalledWith({
       callback_query_id: "q1",
@@ -95,6 +105,13 @@ describe("run entrypoints", () => {
   it("pre_checkout_query runs the named limit probe", async () => {
     expect(await onPreCheckout({ probe: "cpu", arg: [5] })).toMatchObject([{ n: 5 }]);
   });
+
+  it.each(["constructor", "toString", "__proto__"])(
+    "pre_checkout_query refuses the inherited name %s",
+    async (probe) => {
+      expect(await onPreCheckout({ probe })).toMatchObject({ error: `noma'lum zond: ${probe}` });
+    },
+  );
 
   it("pre_checkout_query refuses an unknown probe", async () => {
     expect(await onPreCheckout({ probe: "zzz" })).toEqual({
