@@ -25,6 +25,6 @@ export default defineConfig({
         test: { name: "built", include: ["test/*.test.ts", "test/built/*.test.ts"] },
       },
     ],
-    coverage: { include: ["src/**/*.ts"] },
+    coverage: { include: ["src/**/*.ts", "scripts/fluent.ts", "scripts/heartbeat.ts"] },
   },
 });

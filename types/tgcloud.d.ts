@@ -4,6 +4,7 @@
 interface TgUser {
   id?: number;
   first_name?: string;
+  language_code?: string;
 }
 
 interface TgMessage {
@@ -88,5 +89,8 @@ declare module "sdk" {
     answerCallbackQuery(params: Row): Promise<unknown>;
   };
 
-  export function fetch(url: string): Promise<{ status: number; text(): Promise<string> }>;
+  export function fetch(
+    url: string,
+    options?: { method: "POST"; body: string },
+  ): Promise<{ status: number; text(): Promise<string> }>;
 }

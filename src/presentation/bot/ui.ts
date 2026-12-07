@@ -1,20 +1,18 @@
+import { t, type Locale } from "lib/i18n/index";
+
 // Xabar matni va tugmalar — bitta manba, ikkala handler ham shundan oladi.
 
-//: Zond nomlari va tugma yorliqlari. `callback_data` shu kalitdan quriladi.
-export const PROBES = [
-  ["db", "🗄 Baza"],
-  ["api", "🤖 Bot API"],
-  ["fetch", "🌐 Tashqi HTTP"],
-  ["error", "💥 Xato yo'li"],
-  ["cpu", "⚙️ Protsessor"],
-  ["summary", "📊 Hisobot"],
-];
+//: Zond nomlari. `callback_data` va yorliq kaliti shundan quriladi.
+export const PROBES = ["db", "api", "fetch", "error", "cpu", "summary"] as const;
 
-export function menu() {
+export function menu(locale: Locale) {
   const rows = [];
   for (let i = 0; i < PROBES.length; i += 2) {
     rows.push(
-      PROBES.slice(i, i + 2).map(([key, label]) => ({ text: label, callback_data: `p:${key}` })),
+      PROBES.slice(i, i + 2).map((key) => ({
+        text: t(locale, `probe-${key}`, {}),
+        callback_data: `p:${key}`,
+      })),
     );
   }
   return { inline_keyboard: rows };
@@ -36,13 +34,3 @@ export function renderResult(result: ProbeResult) {
   }
   return lines.join("\n");
 }
-
-export const WELCOME = [
-  "<b>Serverless zond</b>",
-  "",
-  "Bu bot Telegram Serverless platformasini o'lchaydi: baza, Bot API,",
-  "tashqi HTTP, xato yo'li va protsessor. Har bosish natijani bazaga",
-  "yozadi — <b>Hisobot</b> ularni jamlab ko'rsatadi.",
-  "",
-  "Tugmani bosing:",
-].join("\n");

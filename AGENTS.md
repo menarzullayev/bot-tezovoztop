@@ -23,6 +23,7 @@ in this project.
 | `src/schema.ts` | Database schema, tables as **named exports**. |
 | `src/runtime/handlers/` | Update handlers, **one level only**, named after Bot API update types. |
 | `src/` (rest) | L3 layers, see [docs/adr/0001-tgcloud-layout.md](docs/adr/0001-tgcloud-layout.md). |
+| `src/i18n/locales/` | Fluent texts, see [docs/adr/0002-serverless-i18n-monitoring.md](docs/adr/0002-serverless-i18n-monitoring.md). |
 | `test/`, `types/` | Vitest tests and platform type declarations. |
 | `schema.js`, `lib/`, `handlers/` | **Build output** of `pnpm build`: what gets deployed. Never edit or commit. |
 | `.tgcloud/` | CLI state. **Never edit or read from here.** |

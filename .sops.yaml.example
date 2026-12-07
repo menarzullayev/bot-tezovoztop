@@ -1,0 +1,5 @@
+# Rename to .sops.yaml and put the shared public age key in (decision 0008.12). Not wired yet:
+# the key has not been provided, and this repository holds no secret.
+creation_rules:
+  - path_regex: secrets/.*\.enc\.[^/]+$
+    age: age1_shared_public_key

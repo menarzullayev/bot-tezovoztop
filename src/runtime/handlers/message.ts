@@ -1,11 +1,14 @@
 // `message` — har kiruvchi xabar. Fayl nomi Telegram update turi bilan bir xil.
 import { api } from "sdk";
 import { remember } from "lib/infrastructure/container";
-import { menu, WELCOME, esc } from "lib/presentation/bot/ui";
+import { menu, esc } from "lib/presentation/bot/ui";
+import { languageOf, t } from "lib/i18n/index";
+import { guard } from "lib/presentation/bot/guard";
 
-export default async function (message: TgMessage, ctx: { update: { update_id: number } }) {
+async function onMessage(message: TgMessage, ctx: { update: { update_id: number } }) {
   const text = message.text ?? "";
   const from = message.from ?? {};
+  const locale = languageOf(from.language_code);
 
   // Har ko'rishda yozib qo'yamiz: `onConflictDoUpdate` ni haqiqiy oqimda
   // sinaydi va "necha marta kelgan" ni beradi.
@@ -14,9 +17,9 @@ export default async function (message: TgMessage, ctx: { update: { update_id: n
   if (text.startsWith("/start") || text.startsWith("/menu")) {
     await api.sendMessage({
       chat_id: message.chat.id,
-      text: WELCOME,
+      text: t(locale, "welcome", {}),
       parse_mode: "HTML",
-      reply_markup: menu(),
+      reply_markup: menu(locale),
     });
     return;
   }
@@ -25,12 +28,12 @@ export default async function (message: TgMessage, ctx: { update: { update_id: n
   // yangilanishni to'liq uzatayotganini ko'rsatadi.
   await api.sendMessage({
     chat_id: message.chat.id,
-    text: [
-      `Qabul qilindi: <code>${esc(text.slice(0, 200)) || "(matn yo'q)"}</code>`,
-      `update_id: <code>${ctx.update.update_id}</code>`,
-      "",
-      "/start — zond menyusi",
-    ].join("\n"),
+    text: t(locale, "echo", {
+      text: esc(text.slice(0, 200)) || t(locale, "no-text", {}),
+      updateId: String(ctx.update.update_id),
+    }),
     parse_mode: "HTML",
   });
 }
+
+export default guard("message", onMessage);

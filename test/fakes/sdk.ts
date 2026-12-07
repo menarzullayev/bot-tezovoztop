@@ -73,5 +73,8 @@ export const api = {
 const TRACE = "ip=149.154.0.1\ncolo=AMS\nloc=NL\n";
 
 export const fetch = vi.fn<
-  (url: string) => Promise<{ status: number; text: () => Promise<string> }>
+  (
+    url: string,
+    options?: { method: string; body: string },
+  ) => Promise<{ status: number; text: () => Promise<string> }>
 >(() => Promise.resolve({ status: 200, text: () => Promise.resolve(TRACE) }));

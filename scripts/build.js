@@ -6,6 +6,7 @@ import { renameSync, rmdirSync, rmSync } from "node:fs";
 for (const path of ["dist", "lib", "handlers", "schema.js"]) {
   rmSync(path, { recursive: true, force: true });
 }
+execFileSync(process.execPath, ["scripts/generate.ts"], { stdio: "inherit" });
 execFileSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json"], {
   stdio: "inherit",
 });

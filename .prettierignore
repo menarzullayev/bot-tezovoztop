@@ -7,3 +7,4 @@ coverage
 /lib
 /handlers
 /dist
+*_generated.ts

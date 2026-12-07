@@ -14,8 +14,9 @@ import {
   measure,
   summary,
 } from "lib/infrastructure/container";
+import { guard } from "lib/presentation/bot/guard";
 
-export default async function (args: { tgId?: number } | undefined) {
+async function onShipping(args: { tgId?: number } | undefined) {
   const tgId = (args && args.tgId) || 900001;
   const order: [string, () => Promise<unknown>][] = [
     ["db", () => dbProbe(tgId)],
@@ -36,3 +37,5 @@ export default async function (args: { tgId?: number } | undefined) {
   }
   return out;
 }
+
+export default guard("shipping_query", onShipping);
