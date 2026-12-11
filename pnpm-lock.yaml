@@ -192,8 +192,8 @@ importers:
         specifier: 0.19.0
         version: 0.19.0
       '@tgcloud/cli':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.2.0
+        version: 0.2.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -440,8 +440,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@tgcloud/cli@0.1.2':
-    resolution: {integrity: sha512-KoLBIxZmQ/wWG5SeFp44dLh4WsrscFoxOI9HRHmHjZsdXJoUC2RjRlek4PVlxOu/m3I/bhTWYt16yb/2q7FQJA==}
+  '@tgcloud/cli@0.2.0':
+    resolution: {integrity: sha512-YBlmOY8hh+mU0et+yoYcUG1P3aQ6qbffi19JOzn/Du8Ha0nHNGk5ScavwpB1xJ7ubcMV0UdOPGZsfPk8lDt1Ow==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -1329,7 +1329,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@tgcloud/cli@0.1.2':
+  '@tgcloud/cli@0.2.0':
     dependencies:
       chalk: 5.6.2
       commander: 12.1.0
